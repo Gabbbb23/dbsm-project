@@ -1,0 +1,95 @@
+.loginCard{
+  border: 1px solid gray;
+  height: 34rem;
+  width: 23rem;
+  background-color: #323232;
+  border-radius: 7px;
+  padding: 3rem;
+}
+
+#header-bottom{
+  font-weight: 700;
+  font-size: 2rem;
+  margin: 0;
+  margin-bottom: 4rem;
+}
+#header-top{
+  color: gray;
+  font-size: 1rem;
+  margin: 0;
+}
+.header{
+  display: block;
+}
+
+.login{
+  margin: 1rem;
+  margin-left: 0;
+  display: block;
+  width: 21.5rem;
+  height: 3rem;
+  padding-left: 1rem;
+  border: 1px solid gray;
+  border-radius: 5px;
+  font-size: 16px;
+}
+#password{
+  margin-bottom: 0;
+}
+input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  margin-right: 0.5rem;
+}
+.showPassword{
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+.forgotPassword{
+  margin-left: auto;
+}
+
+.submit{
+  margin: 5rem;
+  margin-bottom: 1rem;
+  margin-left: 0;
+  display: block;
+  width: 22.7rem;
+  height: 3rem;
+  padding-left: 1rem;
+  border: 1px solid gray;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.submit:hover{
+  background-color: gray;
+}
+.submit:active{
+  background-color: #6b6b6b;
+}
+
+.google{
+  background-color: rgba(255, 255, 255, 0);
+  margin: 1rem;
+  margin-left: 0;
+  display: block;
+  width: 22.7rem;
+  height: 3rem;
+  padding-left: 1rem;
+  border: 1px solid gray;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.google:hover{
+  background-color: rgba(255, 255, 255, 0.060);
+}
+.google:active{
+  background-color: rgba(255, 255, 255, 0);
+}
+
+.signUp{
+  display: flex;
+  justify-content: center;
+}
