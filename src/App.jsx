@@ -1,31 +1,43 @@
-import { useState } from 'react'
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import './App.css'
 
-function App() {
-  const [showPassword, setShowPassword] = useState(false);
+import { useState, useEffect } from 'react'
+import { createClient } from '@supabase/supabase-js'
+import { Auth } from '@supabase/auth-ui-react'
+import { ThemeSupa } from '@supabase/auth-ui-shared'
+import LoginPage from './pages/login';
+import SignupPage from './pages/signup';
 
-  return (
-    <>
-      <form class="loginCard" action="" method="GET">
-        <label class="header" id="header-top">Please enter your details</label>
-        <label class="header" id="header-bottom">Welcome to AlayDugo</label>
+// const supabase_url = import.meta.env.VITE_SUPABASE_URL
+// const supabase_key = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabase = createClient('')
 
-        <input class='login' placeholder='Email Address' type='email' name='email' autocomplete required/>
-        <input class='login' id='password' placeholder='Password' type={showPassword ? "text" : "password"} name='password' required/>
-        <div class='showPassword'>
-          <input type='checkbox' checked={showPassword} onChange={() => setShowPassword(!showPassword)}/>
-          <label>Show Password</label>
-          <a class='forgotPassword' href='/'>Forgot Password</a>
-        </div>
+export default function App() {
+  const [session, setSession] = useState(null)
+    useEffect(() => {
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        setSession(session)
+      })
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange((_event, session) => {
+        setSession(session)
+      })
+      return () => subscription.unsubscribe()
+    }, [])
+    if (!session) {
+      return (<Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} />)
+    }
+    else {
+      return (<div>Logged in!</div>)
+    }
 
-        <input class='submit' type='submit' value='Log In'/>
-        <input class='google' type='button' value='Sign in with Google'/>
-        <div class='signUp'>
-          <label>Don't have an account? <a href='/'>Sign up.</a></label>
-        </div>
-      </form>
-    </>
-  )
+  // return (
+  //   <Router>
+  //     <Routes>
+  //       <Route path="/" element={<LoginPage/>}/>
+  //       <Route path="/SignUp" element={<SignupPage/>}/>
+  //     </Routes>
+  //   </Router>
+  // )
 }
-
-export default App
